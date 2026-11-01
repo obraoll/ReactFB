@@ -1,0 +1,18 @@
+# Dépendances (réinstallées avec npm install)
+node_modules/
+
+# Build de Vite
+dist/
+
+# Base SQLite locale (recréée automatiquement par Backend/db.js au lancement)
+Backend/database.db
+Backend/database.db-shm
+Backend/database.db-wal
+
+# Supports de cours (non publiés)
+Cours/
+
+# Divers
+*.log
+.env
+.DS_Store

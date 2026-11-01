@@ -1,0 +1,841 @@
+/* ==========================================================
+   index.css — ReactFB
+   Style global, sobre : noir / blanc, bordures fines, police Sen
+   (déjà importé par main.jsx)
+   ========================================================== */
+
+/* ---------- Base ---------- */
+:root {
+  --texte: #111;
+  --gris: #6b6b6b;
+  --bordure: #e4e4e4;
+  --fond: #fff;
+  --fond-doux: #f7f7f7;
+  --rouge: #c62828;
+  --vert: #2e7d32;
+
+  color-scheme: light;
+  font-family: "Sen", system-ui, sans-serif;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--fond);
+  color: var(--texte);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Structure : navbar en haut, contenu dessous (écrase les styles Vite) */
+#root {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.page {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+/* ---------- Carte (connexion / inscription) ---------- */
+.card {
+  width: 100%;
+  max-width: 360px;
+  padding: 32px;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+}
+
+.card h1 {
+  margin: 0 0 20px;
+  font-size: 1.4rem;
+}
+
+/* ---------- Formulaire ---------- */
+form {
+  display: grid;
+  gap: 12px;
+}
+
+form[hidden] {
+  display: none;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--texte);
+  background: var(--fond);
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #a0a0a0;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--texte);
+}
+
+/* ---------- Boutons ---------- */
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button.main,
+button.secondary,
+button.danger {
+  padding: 10px 16px;
+  border: 1px solid var(--texte);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+button.main {
+  background: var(--texte);
+  color: #fff;
+}
+
+button.main:hover {
+  background: #333;
+}
+
+button.secondary {
+  background: var(--fond);
+  color: var(--texte);
+  border-color: var(--bordure);
+}
+
+button.secondary:hover {
+  border-color: var(--texte);
+}
+
+button.danger {
+  background: var(--fond);
+  color: var(--rouge);
+  border-color: var(--bordure);
+}
+
+button.danger:hover {
+  border-color: var(--rouge);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Lien pour changer de page ---------- */
+.switch {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+  color: var(--gris);
+}
+
+.switch a,
+.container a {
+  color: var(--texte);
+  font-weight: 600;
+}
+
+/* ---------- Messages ---------- */
+.error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--rouge);
+}
+
+.success {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--vert);
+}
+
+.info {
+  padding: 16px 0;
+  color: var(--gris);
+}
+
+.info.error {
+  color: var(--rouge);
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 60px;
+  padding: 0 32px;
+  background: var(--fond);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.navbar-logo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+/* Mention "Admin" à côté du logo du BackOffice */
+.navbar-tag {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid var(--texte);
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.navbar-links a,
+.navbar-links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--gris);
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
+.navbar-links a:hover,
+.navbar-links button:hover,
+.navbar-links a.active {
+  color: var(--texte);
+}
+
+.navbar-links a.active {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+.navbar-user {
+  padding-left: 24px;
+  border-left: 1px solid var(--bordure);
+  color: var(--texte);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 16px;
+  }
+  .navbar-links {
+    gap: 14px;
+  }
+  .navbar-user {
+    display: none;
+  }
+}
+
+/* ---------- Pages larges ---------- */
+.page-wide {
+  display: block;
+  padding: 40px 16px 64px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.page-title {
+  margin: 0 0 24px;
+  font-size: 1.6rem;
+}
+
+/* ---------- Barre de recherche ---------- */
+.search-bar {
+  display: flex;
+  gap: 8px;
+  max-width: 480px;
+  margin-bottom: 24px;
+}
+
+/* ---------- Produits ---------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.product-card:hover {
+  border-color: #c8c8c8;
+}
+
+.product-visual {
+  display: grid;
+  place-items: center;
+  height: 140px;
+  background: var(--fond-doux);
+  font-size: 3rem;
+}
+
+.product-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.product-cat {
+  color: var(--gris);
+  font-size: 0.8rem;
+}
+
+.product-body h3 {
+  margin: 2px 0 6px;
+  font-size: 1.05rem;
+}
+
+.product-body p {
+  flex: 1;
+  margin: 0 0 16px;
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.product-footer strong {
+  font-size: 1.05rem;
+}
+
+.product-footer button.main {
+  padding: 7px 12px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Panier ---------- */
+.panier {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--bordure);
+}
+
+.panier-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.panier-nom {
+  font-weight: 600;
+}
+
+.panier-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.panier-actions button.secondary {
+  width: 34px;
+  padding: 5px 0;
+}
+
+.panier-actions button.danger {
+  padding: 5px 12px;
+}
+
+.panier-actions strong {
+  min-width: 90px;
+  text-align: right;
+}
+
+.panier-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  font-size: 1.15rem;
+}
+
+/* ---------- Administration ---------- */
+.admin-grille {
+  display: grid;
+  grid-template-columns: minmax(280px, 340px) 1fr;
+  align-items: start;
+  gap: 32px;
+}
+
+@media (max-width: 800px) {
+  .admin-grille {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-grille h2,
+.form-produit h2 {
+  margin: 0 0 16px;
+  font-size: 1.05rem;
+}
+
+.form-produit {
+  padding: 24px;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+}
+
+.form-ligne {
+  display: flex;
+  gap: 8px;
+}
+
+.form-ligne > * {
+  flex: 1;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--bordure);
+  text-align: left;
+}
+
+.admin-table th {
+  color: var(--gris);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.admin-table tr.selection {
+  background: var(--fond-doux);
+}
+
+.admin-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.admin-actions button.secondary,
+.admin-actions button.danger {
+  padding: 6px 12px;
+  font-size: 0.85rem;
+}
+
+.role {
+  padding: 2px 8px;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.role-admin {
+  border-color: var(--texte);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 480px) {
+  .card {
+    padding: 24px 20px;
+    border: 0;
+  }
+}
+
+/* ==========================================================
+   Tunnel de réservation, espace client, dashboard vendeur
+   ========================================================== */
+
+small {
+  color: var(--gris);
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--gris);
+}
+
+/* Page plus étroite pour les formulaires et listes (commande, paiement, réservations) */
+.etroit {
+  max-width: 760px;
+}
+
+.etapes {
+  margin: -16px 0 24px;
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.etapes strong {
+  color: var(--texte);
+}
+
+.info-ligne {
+  margin: 0;
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.aide {
+  margin: 0;
+  color: var(--gris);
+  font-size: 0.8rem;
+}
+
+/* ---------- Filtres du catalogue ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.chip {
+  padding: 5px 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  background: var(--fond);
+  color: var(--texte);
+  font-size: 0.85rem;
+}
+
+.chip:hover {
+  border-color: var(--texte);
+}
+
+.chip.active {
+  background: var(--texte);
+  border-color: var(--texte);
+  color: #fff;
+}
+
+.product-body .product-meta {
+  flex: 0;
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+}
+
+/* ---------- Panier : lignes avec date et nombre de personnes ---------- */
+.panier-info {
+  display: grid;
+  gap: 2px;
+}
+
+.panier-actions label {
+  width: 140px;
+}
+
+.panier-actions label:last-of-type {
+  width: 90px;
+}
+
+.panier-actions input {
+  padding: 7px 8px;
+}
+
+/* ---------- Blocs (formulaires, réservations, commandes) ---------- */
+.bloc {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 20px;
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  list-style: none;
+}
+
+.bloc h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+legend {
+  padding: 0 6px;
+  font-weight: 700;
+}
+
+.choix {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: var(--texte);
+}
+
+.choix input {
+  width: auto;
+}
+
+.liste {
+  margin: 0;
+  padding: 0;
+}
+
+.actions {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.actions > * {
+  flex: 0 1 auto;
+}
+
+/* Lien qui a l'apparence d'un bouton */
+a.bouton {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 1px solid var(--texte);
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.bouton.main {
+  background: var(--texte);
+  color: #fff;
+}
+
+a.bouton.secondary {
+  border-color: var(--bordure);
+  color: var(--texte);
+}
+
+/* ---------- Récapitulatif de commande ---------- */
+.recap {
+  margin-bottom: 16px;
+  border-top: 1px solid var(--bordure);
+}
+
+.recap-ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.recap-ligne small {
+  display: block;
+}
+
+.recap-total {
+  border-bottom: 0;
+}
+
+/* ---------- Statuts ---------- */
+.reservation-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.statuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.statut {
+  padding: 2px 8px;
+  border: 1px solid var(--bordure);
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.statut.ok {
+  border-color: var(--vert);
+  color: var(--vert);
+}
+
+.statut.ko {
+  border-color: var(--rouge);
+  color: var(--rouge);
+}
+
+/* Compteur à côté d'un lien de navigation */
+.badge {
+  display: inline-block;
+  min-width: 18px;
+  margin-left: 6px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--texte);
+  color: #fff;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* ---------- Notifications du client ---------- */
+.notifications {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  border-left: 2px solid var(--bordure);
+}
+
+.notifications li {
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  color: var(--gris);
+}
+
+.notifications li.non-lue {
+  color: var(--texte);
+  font-weight: 600;
+}
+
+/* ---------- Dashboard vendeur ---------- */
+.alerte {
+  padding: 12px 16px;
+  border: 1px solid var(--texte);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.filtres {
+  margin-bottom: 16px;
+}
+
+.filtres label {
+  max-width: 220px;
+}
+
+.non-traitable {
+  background: var(--fond-doux);
+}
+
+details summary {
+  cursor: pointer;
+  color: var(--gris);
+  font-size: 0.85rem;
+}
+
+.journal {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--gris);
+  font-size: 0.85rem;
+}
+
+/* ---------- Billets ---------- */
+.billet {
+  margin-bottom: 16px;
+  padding: 20px;
+  border: 1px dashed var(--texte);
+  border-radius: 6px;
+  break-inside: avoid;
+}
+
+.billet-entete {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+}
+
+.billet h2 {
+  margin: 12px 0;
+  font-size: 1.2rem;
+}
+
+.billet dl {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 6px;
+  margin: 0;
+}
+
+.billet dt {
+  color: var(--gris);
+}
+
+.billet dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Impression / « Enregistrer au format PDF » : seulement les billets */
+@media print {
+  .navbar,
+  .sans-impression {
+    display: none;
+  }
+  .page-wide {
+    padding: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .panier-actions {
+    flex-wrap: wrap;
+  }
+  .form-ligne {
+    flex-wrap: wrap;
+  }
+}
+
+/* Sélecteur de rôle dans le tableau des utilisateurs */
+.admin-table select {
+  width: auto;
+  padding: 5px 8px;
+}
