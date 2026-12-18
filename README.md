@@ -61,3 +61,7 @@ Le script rejoue les scénarios de test des user stories, puis supprime les donn
 ## Limite connue
 
 Le contrôle d'accès est volontairement simple : le navigateur envoie l'id de l'utilisateur connecté, et le serveur relit son rôle en base. Ce n'est pas une vraie sécurité (il faudrait une session ou un jeton signé). Le site tourne aussi en HTTP en local, pas en HTTPS.
+
+## Documentation
+
+- [Choix des hooks React](docs/HOOKS.md) : où chaque hook est utilisé et pourquoi.
